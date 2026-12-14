@@ -1,0 +1,1043 @@
+/* =================================================================
+   PRODUCT DETAILS PAGE
+   ================================================================= */
+
+.loading, .errorSection {
+  padding: clamp(120px, 20vw, 220px) 0;
+  text-align: center;
+  color: var(--ink-soft);
+  background: linear-gradient(180deg, #f4faff 0%, #fff 100%);
+}
+.errorInner h2 {
+  color: var(--brand-900);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  margin-bottom: 12px;
+}
+.errorInner p {
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+}
+.errorBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  background: var(--brand-500);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.errorBtn:hover { background: var(--brand-700); }
+
+/* ============ BREADCRUMB ============ */
+.breadcrumbSection {
+  padding: 22px 0 8px;
+  background: #fff;
+  border-bottom: 1px solid rgba(15, 127, 191, 0.08);
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+.breadcrumb a {
+  color: var(--brand-500);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.breadcrumb a:hover { color: var(--brand-700); }
+.breadcrumb svg {
+  color: rgba(15, 127, 191, 0.35);
+  flex-shrink: 0;
+}
+.crumbCategory {
+  color: var(--ink-soft);
+}
+.crumbCurrent {
+  color: var(--brand-900);
+  font-weight: 600;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============ MAIN LAYOUT ============ */
+.main {
+  padding: clamp(30px, 5vw, 60px) 0 clamp(40px, 6vw, 80px);
+  background: linear-gradient(180deg, #f7fbff 0%, #fff 60%);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+@media (max-width: 900px) {
+  /* `1fr` shorthand = `minmax(auto, 1fr)` and `auto` resolves to min-content.
+     If ANY grid child has intrinsic width bigger than the viewport (a wide
+     infographic image, an unbroken product h1, a long word), the column
+     grows and the whole page gets horizontal scroll — the "main image
+     overflows past the right edge" bug we saw. `minmax(0, 1fr)` caps the
+     min at 0 so children have to fit or get clipped by their own overflow
+     rule. */
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ============ GALLERY ============ */
+.gallery {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  max-height: calc(100vh - 120px);
+}
+@media (max-width: 900px) {
+  .gallery {
+    /* Drop the sticky/max-height layout on tablets but keep the box as a
+       positioning context so the absolute rail still anchors to it. */
+    position: relative;
+    max-height: none;
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
+.mainImgWrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(15, 127, 191, 0.1);
+  box-shadow: 0 20px 40px -20px rgba(5, 42, 74, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  grid-column: 2;
+  /* Element is a <button> now so it triggers the lightbox — strip the
+     default button chrome. */
+  font: inherit;
+  color: inherit;
+  cursor: zoom-in;
+  width: 100%;
+}
+.mainImgWrap:focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 3px;
+}
+.zoomHint {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(4, 27, 48, 0.75);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.mainImgWrap:hover .zoomHint,
+.mainImgWrap:focus-visible .zoomHint { opacity: 1; transform: translateY(0); }
+@media (max-width: 520px) {
+  .mainImgWrap { grid-column: 1; }
+}
+.mainImgWrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+.mainImgWrap:hover img {
+  transform: scale(1.04);
+}
+.badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--brand-900);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.discountPill {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #052a4a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  z-index: 2;
+}
+
+/* Thumbnails — vertical rail on the left.
+   Positioned absolutely inside .gallery so its height is pinned to the main
+   image (top: 0 to bottom: 0). Overflowing thumbnails scroll internally. The
+   88px column in the parent grid is left empty as visual gutter — the rail
+   floats within it via left: 0; width: 88px. */
+.thumbRail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  /* Hide native scrollbar cross-browser. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  /* Fade the top and bottom edges — subtle affordance for scrollability. */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+          mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+.thumbRail::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+@media (max-width: 900px) {
+  .thumbRail { width: 72px; }
+}
+@media (max-width: 520px) {
+  .thumbRail {
+    /* Return to normal grid flow as a horizontal rail on mobile. */
+    position: static;
+    width: auto;
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    /* Swap the fade axis for the horizontal mobile rail. */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 16px,
+      #000 calc(100% - 16px),
+      transparent 100%
+    );
+            mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 16px,
+      #000 calc(100% - 16px),
+      transparent 100%
+    );
+  }
+}
+.thumb {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  border: 2px solid rgba(15, 127, 191, 0.14);
+  background: #fff;
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .thumb {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+  }
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thumb:hover {
+  border-color: var(--brand-400);
+  transform: translateY(-2px);
+}
+.thumbActive {
+  border-color: var(--brand-500);
+  box-shadow: 0 4px 12px -4px rgba(15, 127, 191, 0.4);
+}
+
+/* ============ INFO ============ */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* Grid children default to min-width: auto (= min-content). A product h1
+     like "Aquaguard Aspire Designo 2X UTC UV UF Water Purifier | 2 Year
+     Filter Life With Mega Sediment Filter" would force this column wider
+     than the viewport, so pin min-width and let long words wrap anywhere. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gallery { min-width: 0; }
+.infoHead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.category {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 127, 191, 0.08);
+  color: var(--brand-700);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.infoHead h1 {
+  color: var(--brand-900);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.brandLine {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.brandLine b {
+  color: var(--brand-900);
+  font-weight: 600;
+}
+
+/* Price card */
+.priceCard {
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid rgba(15, 127, 191, 0.12);
+  box-shadow: 0 12px 28px -18px rgba(5, 42, 74, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.price {
+  color: var(--brand-900);
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.original {
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  text-decoration: line-through;
+}
+.off {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: rgba(20, 201, 161, 0.14);
+  color: #0b8b6d;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.savings {
+  color: #0b8b6d;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.actionsRow {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(15, 127, 191, 0.06);
+  border: 1px solid rgba(15, 127, 191, 0.14);
+}
+.qty button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--brand-700);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.qty button:hover { background: rgba(15, 127, 191, 0.14); }
+.qty span {
+  min-width: 32px;
+  text-align: center;
+  color: var(--brand-900);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.addBtn {
+  flex: 1;
+  min-width: 200px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-700));
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 10px 24px -12px rgba(15, 127, 191, 0.6);
+}
+.addBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -12px rgba(15, 127, 191, 0.7);
+}
+.addBtn:disabled {
+  background: var(--accent);
+  color: #052a4a;
+  cursor: default;
+}
+
+.viewCartLink {
+  color: var(--brand-500);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.viewCartLink:hover { color: var(--brand-700); }
+
+/* Sections */
+.section {
+  padding-top: 20px;
+  border-top: 1px solid rgba(15, 127, 191, 0.1);
+}
+.section h3 {
+  color: var(--brand-900);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.005em;
+}
+.section p {
+  color: var(--ink-soft);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.features svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+/* ============ TRUST STRIP ============ */
+.trustStrip {
+  margin-top: clamp(36px, 5vw, 56px);
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(15, 127, 191, 0.06), rgba(20, 201, 161, 0.06));
+  border: 1px solid rgba(15, 127, 191, 0.1);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.trustStrip > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.trustStrip span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--brand-500);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -4px rgba(15, 127, 191, 0.2);
+}
+.trustStrip span svg { width: 22px; height: 22px; }
+.trustStrip b {
+  display: block;
+  color: var(--brand-900);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.trustStrip em {
+  color: var(--ink-soft);
+  font-style: normal;
+  font-size: 0.82rem;
+}
+@media (max-width: 720px) {
+  .trustStrip { grid-template-columns: 1fr; }
+}
+
+/* ============ YOU MAY ALSO LIKE ============ */
+.relatedSection {
+  padding: clamp(50px, 8vw, 90px) 0;
+  background: #fff;
+  border-top: 1px solid rgba(15, 127, 191, 0.06);
+}
+.relatedInner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.relatedHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+  flex-wrap: wrap;
+}
+.relatedEyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 201, 161, 0.12);
+  color: #0b8b6d;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.relatedHead h2 {
+  color: var(--brand-900);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.relatedViewAll {
+  color: var(--brand-500);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.relatedViewAll:hover { color: var(--brand-700); }
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: clamp(16px, 2.4vw, 24px);
+}
+.relCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 127, 191, 0.1);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.2s;
+}
+.relCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 127, 191, 0.3);
+  box-shadow: 0 20px 40px -20px rgba(5, 42, 74, 0.2);
+}
+.relImg {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #f4faff, #fff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-bottom: 1px solid rgba(15, 127, 191, 0.06);
+}
+.relImg img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+.relCard:hover .relImg img {
+  transform: scale(1.05);
+}
+.relDiscount {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #052a4a;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.relBody {
+  padding: 16px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.relCategory {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-500);
+}
+.relBody h4 {
+  color: var(--brand-900);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.relFoot {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.relFoot b {
+  color: var(--brand-900);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.relFoot span {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  text-decoration: line-through;
+}
+
+/* ============ LIGHTBOX ============ */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(4, 27, 48, 0.88);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 40px;
+  animation: lightboxFadeIn 0.2s ease-out;
+}
+@keyframes lightboxFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightboxStage {
+  max-width: min(1100px, 90vw);
+  max-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+.lightboxStage img {
+  max-width: 100%;
+  max-height: 88vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+  animation: lightboxImgIn 0.25s ease-out;
+}
+@keyframes lightboxImgIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.lightboxClose,
+.lightboxNav {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+.lightboxClose:hover,
+.lightboxNav:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.06);
+}
+.lightboxClose:focus-visible,
+.lightboxNav:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.lightboxNav {
+  top: 50%;
+  right: auto;
+  transform: translateY(-50%);
+}
+.lightboxNav:hover { transform: translateY(-50%) scale(1.06); }
+.lightboxNavPrev { left: 24px; }
+.lightboxNavNext { right: 24px; }
+
+.lightboxCounter {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .lightboxOverlay { padding: 12px; }
+  .lightboxClose, .lightboxNav {
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+  }
+  .lightboxNavPrev { left: 10px; }
+  .lightboxNavNext { right: 10px; }
+  .lightboxCounter { bottom: 14px; }
+}
+
+/* =================================================================
+   MOBILE OPTIMISATIONS  (≤ 640px)
+   All below is override-only — keeps desktop styles untouched.
+   ================================================================= */
+@media (max-width: 640px) {
+  /* Breadcrumb — long product names ate too much vertical space on phones,
+     so hide the terminal "current product" crumb and lean on the h1. */
+  .crumbCurrent { display: none; }
+  .breadcrumb { font-size: 0.78rem; }
+
+  /* Info stack — tighten section spacing so the fold shows more content.
+     Give the info section a top margin as an extra safety buffer so it
+     never abuts / visually overlaps the gallery's thumb rail. */
+  .info {
+    gap: 18px;
+    margin-top: 8px;
+  }
+  .infoHead {
+    /* Prevent the chip and h1 from being squeezed against the thumb rail
+       above — this is the section that looked "overlapped" in earlier
+       screenshots. */
+    padding-top: 4px;
+  }
+  .section { padding-top: 16px; }
+  .section h3 { font-size: 1rem; margin-bottom: 8px; }
+  .section p { font-size: 0.9rem; line-height: 1.6; }
+  .features li { font-size: 0.9rem; }
+
+  /* Mobile gallery — burn the desktop grid layout down entirely and rebuild
+     as a simple flex column so nothing about `position: absolute` on the
+     thumb rail can carry over. Also enforce a hard gap between the gallery
+     and whatever comes next (.info) so the two sections can never merge
+     visually. */
+  .gallery {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    position: static !important;
+    max-height: none !important;
+    gap: 10px !important;
+    margin-bottom: 20px !important;
+    top: auto !important;
+  }
+  .mainImgWrap {
+    grid-column: auto !important;
+    padding: 12px;
+    border-radius: 16px;
+    /* Force the button to lay out as its own block so nothing floats over it. */
+    display: flex !important;
+    width: 100% !important;
+    /* Keep the square 1:1 (inherited from desktop) but cap the height so it
+       doesn't eat the whole fold on tall phones. On 375×637 (iPhone 12),
+       the square would be 327px tall — a little tight for the fold but
+       fine; the cap only bites on very narrow / very tall viewports. */
+    max-height: 55vh;
+  }
+  /* Touch devices can't hover, so the "click to zoom" hint would never
+     appear. Always show it, slightly smaller. */
+  .zoomHint {
+    opacity: 1;
+    transform: none;
+    padding: 4px 10px;
+    font-size: 0.66rem;
+    bottom: 10px;
+    right: 10px;
+  }
+  /* No hover on touch — kill the scale so the image doesn't feel jittery
+     when the user just taps. */
+  .mainImgWrap:hover img { transform: none; }
+
+  /* Price card — remove the outer border/shadow chrome and let the price
+     breathe closer to the container edge. */
+  .priceCard {
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .priceRow { gap: 10px; }
+  .original { font-size: 0.95rem; }
+  .off { font-size: 0.72rem; padding: 3px 8px; }
+  .savings { font-size: 0.82rem; }
+
+  /* Actions — put the qty selector and the CTA in a two-row stack so the
+     Add-to-bag button spans the full width and gives a huge tap target. */
+  .actionsRow {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .qty {
+    align-self: flex-start;
+    /* Bigger tap targets for +/- than desktop's 36px. */
+  }
+  .qty button {
+    width: 40px;
+    height: 40px;
+  }
+  .qty span { min-width: 40px; font-size: 1.05rem; }
+  .addBtn {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 20px;
+    font-size: 0.98rem;
+  }
+
+  /* Thumbnail rail — mirrors desktop functionality (hidden scrollbar, edge
+     fade-mask, snap, scrollIntoView on active change), rotated to a
+     horizontal layout below the main image.
+     Tile size is calc'd so exactly 4.5 tiles are visible in the viewport:
+     4 full + a half-peek 5th on the right edge, so users see there's more
+     to scroll. Auto-scroll on click keeps the rail synced to the active
+     image. */
+  .thumbRail {
+    /* Kill every scrap of the desktop position:absolute layout. */
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    /* min-width: 0 is essential — without it, flex/grid children refuse to
+       overflow, the browser squeezes the thumbs to 100% width instead, and
+       scroll never triggers. */
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-column: auto !important;
+    grid-row: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 4px 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    /* Reclaim horizontal touch panning in case a parent set touch-action:pan-y. */
+    touch-action: pan-x !important;
+    /* Softer snap so it doesn't fight against a swipe that doesn't line up
+       exactly with a tile boundary. */
+    scroll-snap-type: x proximity !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch;
+    /* Hidden scrollbar — matches desktop behaviour. */
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    /* NO mask-image on mobile — it creates a compositor layer that some
+       mobile browsers (older iOS Safari especially) glitch on for touch
+       hit-testing, and manual swipe scroll silently stops working. Softer
+       visual affordance via the half-peek 5th tile is enough. */
+    -webkit-mask-image: none !important;
+            mask-image: none !important;
+  }
+  .thumbRail::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+    display: none !important;
+  }
+  /* Thumbnail tiles sized so 4.5 fit in the viewport:
+     - 4 gaps between visible tiles × 8px = 32px total gap
+     - each tile width = (100vw - 32px) / 4.5
+     Adjust the divisor to peek more/less of tile 5. */
+  .thumb {
+    /* Fixed 60px tile — small enough that 6+ images always overflow the
+       343px container inside the parent padding, so scroll is enabled AND
+       the 6th tile shows an obvious ~30px peek on the right edge.
+       Using min()/calc() inside `flex` had a subtle bug on some browsers
+       where the shrink got applied to make all tiles fit, defeating the
+       scroll. Fixed pixels + explicit flex-shrink: 0 is bulletproof. */
+    flex: 0 0 60px !important;
+    width: 60px !important;
+    height: 60px !important;
+    border-radius: 10px !important;
+    padding: 4px !important;
+    border-width: 1.5px !important;
+    /* Snap the leading edge of each tile to the scroll container's start —
+       so a tap on tile 5 triggers scrollIntoView(inline:center) and lands
+       cleanly with 5 in the middle, 3 & 4 to its left, 6 & 7 to its right. */
+    scroll-snap-align: start;
+    flex-shrink: 0 !important;
+  }
+
+  /* Trust strip — already stacks to 1 col at 720px; shrink the icon tile so
+     rows don't feel oversized on phones. */
+  .trustStrip {
+    padding: 16px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+  .trustStrip span { width: 38px; height: 38px; border-radius: 10px; }
+  .trustStrip span svg { width: 18px; height: 18px; }
+  .trustStrip b { font-size: 0.9rem; }
+  .trustStrip em { font-size: 0.78rem; }
+
+  /* Related products — a 2-col grid felt cramped on phones; swap to a
+     horizontal scroll-snap carousel so cards get more breathing room and
+     users can flick through the list. Peek the next card (~64vw wide) to
+     hint that the row is scrollable. */
+  .relatedGrid {
+    display: flex;
+    grid-template-columns: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    /* Bleed the carousel to the viewport edges so the first card sits
+       flush with the container padding while later cards can peek past
+       the fold. */
+    margin: 0 -16px;
+    padding: 4px 16px 12px;
+    scrollbar-width: none;
+  }
+  .relatedGrid::-webkit-scrollbar { display: none; }
+  .relCard {
+    flex: 0 0 auto;
+    width: 64vw;
+    max-width: 260px;
+    scroll-snap-align: start;
+    border-radius: 14px;
+  }
+  .relBody { padding: 12px 12px 14px; gap: 6px; }
+  .relBody h4 { font-size: 0.88rem; -webkit-line-clamp: 2; line-clamp: 2; }
+  .relFoot b { font-size: 0.95rem; }
+  .relFoot span { font-size: 0.78rem; }
+  .relCategory { font-size: 0.62rem; }
+  .relDiscount {
+    top: 8px;
+    right: 8px;
+    padding: 3px 7px;
+    font-size: 0.65rem;
+  }
+
+  /* Related header — the "View all …" link would wrap into the h2 on phones. */
+  .relatedHead h2 { font-size: 1.35rem; }
+  .relatedViewAll { font-size: 0.82rem; }
+}
+
+/* Very narrow phones (≤ 380px — Galaxy S8, iPhone SE, older Androids). */
+@media (max-width: 380px) {
+  /* Related products stay a horizontal carousel; give cards a bit more of
+     the viewport so the peek doesn't dominate on tiny screens. */
+  .relCard { width: 72vw; }
+  .relBody h4 { font-size: 0.95rem; }
+  /* On very narrow phones (320px iPhone SE) the 60px tile still fits: 5
+     tiles × 60 + 4 gaps × 8 = 332px, container ≈ 288px, 44px overflow —
+     scrolling is enabled even with only 5 images at this width, which is
+     acceptable. Bumping tiles smaller here would harm tap targets. */
+  .price {
+    font-size: 1.7rem;
+  }
+}
