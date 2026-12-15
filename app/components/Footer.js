@@ -101,11 +101,11 @@ export default function Footer() {
         <div className={styles.col}>
           <h4>Categories</h4>
           <ul>
-            <li><Link href="/products#ro">RO Purifiers</Link></li>
-            <li><Link href="/products#alkaline">Alkaline Purifiers</Link></li>
-            <li><Link href="/products#copper">Copper Purifiers</Link></li>
-            <li><Link href="/products#commercial">Commercial &amp; Industrial</Link></li>
-            <li><Link href="/products#accessories">Accessories &amp; Filters</Link></li>
+            <li><Link href="/products?cat=ro-uv-water-purifier">RO + UV Purifiers</Link></li>
+            <li><Link href="/products?cat=uv-uf-water-purifier">UV + UF Purifiers</Link></li>
+            <li><Link href="/products?cat=hot-ambient">Hot &amp; Ambient</Link></li>
+            <li><Link href="/products?cat=commercial-water-purifier">Commercial Purifiers</Link></li>
+            <li><Link href="/products?cat=water-purifier-accessories">Accessories &amp; Filters</Link></li>
           </ul>
         </div>
 

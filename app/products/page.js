@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { HiOutlineShoppingBag, HiCheck } from "react-icons/hi2";
 import { api } from "../lib/api";
 import { addToCart, resolveImg } from "../lib/cart";
@@ -23,6 +24,14 @@ function normalize(raw) {
 }
 
 export default function ProductsPage() {
+  return (
+    <Suspense fallback={null}>
+      <ProductsPageInner />
+    </Suspense>
+  );
+}
+
+function ProductsPageInner() {
   // Selected category is set once the first fetch resolves (see the effect
   // that syncs `active` to the first derived category below).
   const [active, setActive] = useState("");
@@ -32,6 +41,8 @@ export default function ProductsPage() {
   const [justAdded, setJustAdded] = useState(null);
   const [toast, setToast] = useState({ open: false, message: "" });
   const contentRef = useRef(null);
+  const searchParams = useSearchParams();
+  const requestedCat = searchParams.get("cat");
 
   useEffect(() => {
     let cancelled = false;
@@ -81,11 +92,21 @@ export default function ProductsPage() {
       .sort((a, b) => a.label.localeCompare(b.label));
   }, [source]);
 
-  // Once categories are known, default the active tab to the first one so the
-  // right-hand column has something to render on first paint.
+  // Once categories are known, pick the active tab. A `?cat=<slug>` in the URL
+  // (e.g. from footer category links) wins over the default first-category
+  // fallback so deep links land on the right bucket.
   useEffect(() => {
-    if (!active && categories.length > 0) setActive(categories[0].key);
-  }, [active, categories]);
+    if (categories.length === 0) return;
+    if (requestedCat) {
+      const match = categories.find((c) => slugify(c.label) === requestedCat);
+      if (match) {
+        setActive(match.key);
+        contentRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+    if (!active) setActive(categories[0].key);
+  }, [active, categories, requestedCat]);
 
   const items = useMemo(
     () => (source || []).filter((p) => norm(p.category) === active),
