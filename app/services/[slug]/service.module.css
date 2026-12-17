@@ -346,53 +346,259 @@
   padding: clamp(40px, 5.5vw, 68px) 0;
   background: #ffffff;
 }
-.featuresInner { max-width: 960px; margin: 0 auto; }
-.featureCols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(12px, 2vw, 24px);
-}
-@media (max-width: 720px) {
-  .featureCols { grid-template-columns: 1fr; }
-}
+.featuresInner { max-width: 1100px; margin: 0 auto; }
 .featureList {
   list-style: none;
   padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(14px, 1.8vw, 20px);
+}
+/* 3 items → clean 3-up single row */
+.featureList[data-count="3"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+/* 4 items → symmetric 2×2 (avoids the 3+1 orphan) */
+.featureList[data-count="4"] {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 880px;
+}
+@media (max-width: 900px) {
+  .featureList[data-count="3"],
+  .featureList[data-count="4"] {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: none;
+  }
+}
+@media (max-width: 560px) {
+  .featureList,
+  .featureList[data-count="3"],
+  .featureList[data-count="4"] {
+    grid-template-columns: 1fr;
+  }
 }
 .featureList li {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 18px 20px;
-  border-radius: 14px;
+  padding: 22px 22px 22px 20px;
+  border-radius: 16px;
   background: linear-gradient(160deg, #f7fbff, #ffffff);
-  border: 1px solid rgba(15, 127, 191, 0.1);
+  border: 1px solid rgba(15, 127, 191, 0.12);
   color: var(--ink);
   font-size: 0.95rem;
+  font-weight: 500;
   line-height: 1.55;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: featureUp 0.5s ease both;
+}
+.featureList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--brand-500), var(--accent));
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 .featureList li:hover {
-  transform: translateY(-2px);
-  border-color: rgba(15, 127, 191, 0.24);
-  box-shadow: 0 16px 32px -20px rgba(5, 42, 74, 0.18);
+  transform: translateY(-3px);
+  border-color: rgba(15, 127, 191, 0.26);
+  box-shadow: 0 22px 42px -26px rgba(5, 42, 74, 0.25);
+}
+.featureList li:hover::before { opacity: 1; }
+@keyframes featureUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 .featureIcon {
   flex-shrink: 0;
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: #ffffff;
   color: var(--accent);
   border: 1px solid rgba(20, 201, 161, 0.28);
+  box-shadow: 0 6px 14px -8px rgba(20, 201, 161, 0.35);
 }
 .featureIcon svg { width: 20px; height: 20px; }
+
+/* ============ AMC PLANS ============ */
+.amcSection {
+  padding: clamp(40px, 7vw, 72px) 0;
+  background: linear-gradient(180deg, #f4faff 0%, #ffffff 100%);
+}
+.amcInner { max-width: 1180px; margin: 0 auto; }
+.amcHead {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+.amcHead h2 {
+  color: var(--brand-900);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  margin: 10px 0 14px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.amcHead p {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.amcGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+@media (max-width: 860px) {
+  .amcGrid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+}
+.amcCard {
+  position: relative;
+  padding: 36px 32px 32px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(15, 127, 191, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+  overflow: hidden;
+}
+.amcCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(4, 27, 48, 0.25);
+}
+.amcCardFeatured {
+  background: var(--gradient-hero, linear-gradient(135deg, #052a4a, #0f7fbf));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 40px 80px -30px rgba(15, 127, 191, 0.4);
+  transform: translateY(-8px);
+}
+.amcCardFeatured:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 50px 90px -30px rgba(15, 127, 191, 0.5);
+}
+.amcCardFeatured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(400px 300px at 100% 0%, rgba(20, 201, 161, 0.28), transparent 60%),
+    radial-gradient(300px 300px at 0% 100%, rgba(108, 199, 236, 0.2), transparent 60%);
+  pointer-events: none;
+}
+.amcCardFeatured > * { position: relative; z-index: 1; }
+.amcBadge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff8f4d, #ffc857);
+  color: #052a4a;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  z-index: 2;
+  box-shadow: 0 10px 20px -8px rgba(255, 143, 77, 0.55);
+}
+.amcName {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand-500);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.amcCardFeatured .amcName { color: #6cc7ec; }
+.amcPrice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.amcPrice b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 3vw, 2.8rem);
+  line-height: 1;
+  background: linear-gradient(120deg, var(--brand-700), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.amcPrice span {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.amcCardFeatured .amcPrice b {
+  background: linear-gradient(120deg, #6cc7ec, #14c9a1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.amcCardFeatured .amcPrice span { color: rgba(255, 255, 255, 0.7); }
+.amcTagline {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(15, 127, 191, 0.18);
+}
+.amcCardFeatured .amcTagline {
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.15);
+}
+.amcPerks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.amcPerks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.amcPerkTick {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(20, 201, 161, 0.14);
+  color: var(--accent);
+  margin-top: 2px;
+}
+.amcPerkTick svg { width: 12px; height: 12px; }
+.amcCardFeatured .amcPerks li { color: rgba(255, 255, 255, 0.9); }
+.amcCardFeatured .amcPerkTick {
+  background: rgba(255, 255, 255, 0.14);
+  color: #14c9a1;
+}
 
 /* ============ PROCESS ============ */
 .processSection {
@@ -657,7 +863,7 @@
   color: rgba(234, 245, 251, 0.86);
   font-size: 1rem;
   line-height: 1.7;
-  max-width: 480px;
+  max-width: 680px;
 }
 
 .ctaActions {

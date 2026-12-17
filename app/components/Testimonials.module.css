@@ -14,6 +14,24 @@
   flex-wrap: wrap;
 }
 .head h2 { margin-top: 12px; }
+.headLede {
+  margin-top: 14px;
+  max-width: 60ch;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: 0.005em;
+}
+.headLede strong {
+  color: var(--brand-900);
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .headLede {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+}
 
 .navGroup {
   display: flex;

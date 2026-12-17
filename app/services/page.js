@@ -13,71 +13,100 @@ import {
   HiCheck,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
-import { slugifyService } from "./services-data";
+import Faq from "../components/Faq";
 import styles from "./services.module.css";
 
 export const metadata = {
-  title: "Services — VRS Water Purifiers | Sales · Installation · Repair · AMC",
+  title: "Water Purifier Service in Bangalore | RO Repair & AMC",
   description:
-    "Complete water purifier services in Bangalore — installation, repair, filter replacement, AMC plans, water testing and genuine spare parts for every leading brand.",
+    "Water purifier service in Bangalore: installation, same-day RO repair, AMC from ₹1,499, genuine filters, tank cleaning and free TDS test. All brands.",
+  keywords: [
+    "water purifier service in Bangalore",
+    "RO repair in Bangalore",
+    "water purifier installation",
+    "RO AMC plans in Bangalore",
+    "RO filter replacement",
+    "water tank cleaning",
+    "free TDS water test",
+    "commercial RO plant service",
+    "RO service near me",
+  ],
+  alternates: {
+    canonical: "https://vrswaterpurifiersalesandservices.com/services/",
+  },
+  openGraph: {
+    title: "Water Purifier Service in Bangalore | RO Repair & AMC",
+    description:
+      "Water purifier service in Bangalore: installation, same-day RO repair, AMC from ₹1,499, genuine filters, tank cleaning and free TDS test. All brands.",
+    url: "https://vrswaterpurifiersalesandservices.com/services/",
+    type: "website",
+  },
 };
 
 const services = [
   {
+    slug: "water-purifier-installation",
     icon: <HiOutlineWrenchScrewdriver />,
-    title: "Installation",
+    title: "Water Purifier Installation",
     body:
-      "Professional installation of new water purifiers by trained technicians. Clean, tidy, on-time — every time.",
+      "Professional installation by trained technicians. Clean, tidy and on time.",
     features: ["Free installation on new units", "Wall mount, under-sink or countertop", "Complete water inlet setup"],
   },
   {
+    slug: "ro-repair-in-bangalore",
     icon: <HiOutlineArrowPath />,
-    title: "Repair &amp; Service",
+    title: "RO Repair & Service",
     body:
-      "Same-day diagnosis and repair for every leading brand. Genuine parts, transparent pricing, warrantied work.",
+      "Same-day RO repair in Bangalore for every leading brand, with genuine parts and warrantied work. The fastest water purifier service in Bangalore when your purifier stops working.",
     features: ["Same-day doorstep visit", "All brands supported", "3-month service warranty"],
     featured: true,
   },
   {
+    slug: "ro-amc-plans",
     icon: <HiOutlineShieldCheck />,
-    title: "AMC Plans",
+    title: "RO AMC Plans",
     body:
-      "Hassle-free annual maintenance with scheduled filter changes, priority visits and unlimited call-outs.",
+      "Scheduled filter changes, priority visits and discounted spares on one yearly contract.",
     features: ["Scheduled quarterly visits", "Priority same-day support", "Discounted spare-parts pricing"],
   },
   {
+    slug: "ro-filter-replacement",
     icon: <HiOutlineCog6Tooth />,
-    title: "Filter &amp; Spare Replacement",
+    title: "RO Filter &amp; Spare Replacement",
     body:
-      "Genuine sediment, carbon, RO membrane, UV lamps and every OEM spare — with proper warranty.",
-    features: ["100% original parts", "Bulk discounts available", "Same-day availability"],
+      "Genuine sediment filters, carbon filters, RO membranes, UV lamps and OEM spares.",
+    features: ["100% original parts", "Bulk discounts", "Same-day availability"],
   },
   {
+    slug: "free-tds-water-test",
     icon: <HiOutlineBeaker />,
-    title: "Free Water Testing",
+    title: "Free TDS Water Testing",
     body:
-      "Doorstep TDS, hardness and pH check with honest recommendation. No obligation, no upsell — ever.",
+      "A doorstep TDS, hardness and pH check with honest advice and no obligation.",
     features: ["Free on-site TDS check", "Written water quality report", "Personalised purifier advice"],
   },
   {
+    slug: "water-tank-cleaning",
     icon: <HiOutlineSparkles />,
-    title: "Tank &amp; Deep Sanitisation",
+    title: "Water Tank Cleaning & Sanitisation",
     body:
-      "Food-grade sanitisation of storage tanks, pipes and internal chambers to keep every drop bacteria-free.",
+      "Food-grade cleaning of storage tanks, pipes and the purifier's internal chambers.",
     features: ["Food-grade cleaning agents", "Every 6 – 12 months", "Included in AMC plans"],
   },
   {
+    slug: "commercial-ro-plants",
     icon: <HiOutlineBuildingOffice2 />,
-    title: "Commercial &amp; Industrial",
+    title: "Commercial &amp; Industrial RO Services",
     body:
-      "Large-capacity RO plants, softeners and multi-outlet systems for offices, clinics, cafés and factories.",
+      "RO plants, softeners and multi-outlet systems for offices, clinics, cafés and factories.",
     features: ["25 – 500 LPH capacity", "Custom plant design", "Annual service contracts"],
   },
   {
+    slug: "water-purifier-consultation",
     icon: <HiOutlineClipboardDocumentCheck />,
-    title: "Consultation &amp; Audit",
+    title: "Water Consultation & Audit",
     body:
-      "Not sure what you need? Book a 30-min consultation — we&apos;ll audit your setup and give straight advice.",
+      "A 30-minute expert session to audit your current setup.",
     features: ["30-minute expert session", "Independent brand advice", "Free water quality report"],
   },
 ];
@@ -87,9 +116,9 @@ const amcPlans = [
     name: "Basic",
     price: "₹1,499",
     period: "per year",
-    tagline: "Peace of mind for a single domestic unit.",
+    tagline: "Peace of mind for a single home purifier.",
     perks: [
-      "2 scheduled service visits",
+      "2 scheduled visits",
       "Free TDS &amp; water quality check",
       "Priority phone support",
       "10% off on spare parts",
@@ -99,9 +128,9 @@ const amcPlans = [
     name: "Standard",
     price: "₹2,999",
     period: "per year",
-    tagline: "Our most popular plan — everything most homes need.",
+    tagline: "Everything most homes need.",
     perks: [
-      "4 scheduled service visits",
+      "4 scheduled visits",
       "Free filter cleaning &amp; tank wash",
       "Free RO membrane check",
       "20% off on spare parts",
@@ -115,7 +144,7 @@ const amcPlans = [
     period: "per year",
     tagline: "Full-cover plan with parts included.",
     perks: [
-      "Unlimited service visits",
+      "Unlimited visits",
       "Sediment &amp; carbon filters included",
       "Tank sanitisation twice a year",
       "30% off on major spares",
@@ -127,23 +156,46 @@ const amcPlans = [
 const process = [
   {
     n: "01",
-    title: "Book a service",
-    body: "Call, WhatsApp or fill our form. Takes less than 60 seconds.",
+    title: "Book",
+    body: "Call, WhatsApp or fill in the form in under 60 seconds.",
   },
   {
     n: "02",
-    title: "Confirm slot",
-    body: "We&apos;ll confirm a same-day or next-day visit that suits you.",
+    title: "Confirm your slot",
+    body: "Get a same-day or next-day slot confirmed.",
   },
   {
     n: "03",
-    title: "On-site diagnosis",
-    body: "Certified technician arrives, inspects and gives a fixed quote.",
+    title: "Diagnose & quote",
+    body: "A certified technician checks your purifier on site and gives you a fixed quote.",
   },
   {
     n: "04",
-    title: "Service &amp; sign-off",
-    body: "Work is done, water is tested, and you get a written report.",
+    title: "Service & Water Test",
+    body: "The work is done, your water is tested, and you get a written report.",
+  },
+];
+
+const serviceFaqs = [
+  {
+    q: "How quickly can I get water purifier service in Bangalore?",
+    a: "Most bookings get a same-day or next-day slot. Same-day doorstep visits are available within Bangalore city limits.",
+  },
+  {
+    q: "Do you service all brands?",
+    a: "Yes. We provide water purifier service in Bangalore for every leading brand, including Aquaguard, Kent, AO Smith, Livpure and Pureit.",
+  },
+  {
+    q: "How much does an RO AMC cost?",
+    a: "Our AMC plans cost ₹1,499 (Basic), ₹2,999 (Standard) and ₹4,499 (Premium) per year.",
+  },
+  {
+    q: "How often should a water tank be cleaned?",
+    a: "Every 6 to 12 months. Tank sanitisation is included in our AMC plans.",
+  },
+  {
+    q: "Is the water test really free?",
+    a: "Yes. The on-site TDS, hardness and pH check and the written report are free, with no obligation to buy.",
   },
 ];
 
@@ -158,13 +210,11 @@ export default function ServicesPage() {
             Our Services <em />
           </span>
           <h1>
-            Every service your<br />
-            purifier will <span className={styles.hilite}>ever need.</span>
+            Water Purifier Service in<br/> Bangalore:
+            Everything <br/>Your  <span className={styles.hilite}>Purifier Needs</span>
           </h1>
           <p>
-            Installation, repair, AMCs, genuine spares, water testing and
-            commercial plants — all from one team that&apos;s served
-            Bangalore for 15+ years.
+           From installation and RO repair to AMC plans, genuine spares, water testing and commercial plants, VRS gives you complete water purifier service in Bangalore. One trusted team, 17+ years, every leading brand.
           </p>
         </div>
       </section>
@@ -178,13 +228,12 @@ export default function ServicesPage() {
                 What we do <em />
               </span>
               <h2>
-                End-to-end water<br />
-                purifier <span className={styles.hilite}>solutions.</span>
+                End-to-End Water Purifier <br />
+                <span className={styles.hilite}> Service in Bangalore</span>
               </h2>
             </div>
             <p>
-              Eight services covering every stage of your purifier&apos;s life —
-              from the first install to the tenth-year filter change.
+              Eight services that cover your purifier's whole life, from the first installation to the tenth-year filter change.
             </p>
           </div>
 
@@ -206,7 +255,7 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href={`/services/${slugifyService(s.title)}`} className={styles.serviceLink}>
+                <Link href={`/services/${s.slug}`} className={styles.serviceLink}>
                   Know more <HiArrowRight />
                 </Link>
               </article>
@@ -221,12 +270,11 @@ export default function ServicesPage() {
           <div className={styles.amcHead}>
             <span className={styles.eyebrow} style={{ justifyContent: "center" }}>AMC Plans <em /></span>
             <h2>
-              Annual maintenance,<br />
+              RO AMC Plans in Bangalore: Annual maintenance,
               done <span className={styles.hilite}>right.</span>
             </h2>
             <p>
-              Scheduled visits, genuine parts and priority support at a fixed
-              yearly price. No surprise bills, no reminder calls to chase.
+              Scheduled visits, genuine parts and priority support at one fixed yearly price. Our AMC is the easiest way to get regular water purifier service in Bangalore without chasing technicians.
             </p>
           </div>
 
@@ -266,6 +314,9 @@ export default function ServicesPage() {
               Four simple steps.<br />
               <span className={styles.hilite}>Zero hassle.</span>
             </h2>
+            <p>
+              Booking <strong>water purifier service in Bangalore</strong> with VRS takes less than a minute.
+            </p>
           </div>
           <div className={styles.processGrid}>
             {process.map((step, i) => (
@@ -279,6 +330,41 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* ============ CTA ============ */}
+      <section className={styles.cta}>
+        <div className={styles.ctaBg} aria-hidden />
+        <div className={`container ${styles.ctaInner}`}>
+          <div className={styles.ctaCopy}>
+            <h2>
+              Book Your Water Purifier Service in Bangalore{" "}
+              <span className={styles.hilite}>Today</span>
+            </h2>
+            <p>
+              Looking for <strong>RO service near me</strong> in Uttarahalli or anywhere in Bangalore? Book a visit or a free TDS test now.
+            </p>
+          </div>
+          <div className={styles.ctaBtns}>
+            <Link href="/contact" className={styles.ctaCall}>
+              <HiOutlineWrenchScrewdriver /> Book a Service
+            </Link>
+            <a href="tel:+919008155065" className={styles.ctaBook}>
+              <HiOutlinePhone /> Call +91 9008155065
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ FAQ ============ */}
+      <Faq
+        items={serviceFaqs}
+        lede={
+          <>
+            Quick answers on <strong>water purifier service in Bangalore</strong> —
+            response time, brands, AMC pricing, tank cleaning and TDS testing.
+          </>
+        }
+      />
     </>
   );
 }

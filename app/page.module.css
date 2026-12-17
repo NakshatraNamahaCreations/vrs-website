@@ -1385,14 +1385,27 @@
 }
 .ctaInner {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
   position: relative;
+}
+.ctaInner > div:first-child {
+  max-width: 720px;
 }
 .ctaBtns {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
+  margin-top: 8px;
+}
+@media (max-width: 760px) {
+  .ctaBtns {
+    width: 100%;
+  }
+  .ctaBtns .btn,
+  .ctaBtns a {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
 }

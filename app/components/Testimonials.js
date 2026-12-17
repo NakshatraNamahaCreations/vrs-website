@@ -5,42 +5,42 @@ import styles from "./Testimonials.module.css";
 
 const testimonials = [
   {
-    name: "Priya Ramesh",
+    name: "Charan S",
     role: "Homemaker, Chennai",
     quote:
-      "Water tastes fresh and light. The alkaline cartridge made a real difference for my kids' hydration.",
+      "water purifier with minerals good of health. I will refer this purifier to all. Good service with 1 year warranty including 2 time service free in 1 year.",
     avatar: "PR",
     rating: 5,
   },
   {
-    name: "Dr. Karthik S.",
+    name: "Ashwin RKay",
     role: "Dentist, Coimbatore",
     quote:
-      "Installed the commercial 100 LPH unit at my clinic. Clean install, zero downtime and prompt support from the VRS team.",
+      "Perfect Suggestion Provided. Excellent Service and Person is highly professional. Happy with the RO Purchase at a reasonable price",
     avatar: "KS",
     rating: 5,
   },
   {
-    name: "Meera Iyer",
+    name: "Suresh Babu",
     role: "Café Owner, Bangalore",
     quote:
-      "The copper purifier is a stunning piece in our kitchen and the water taste has our customers hooked. Reorders happen every quarter.",
+      "I am very satisfied with the service provided by AO Smith water purifier technician Abhishek. He was professional, polite, and knowledgeable. Highly recommended!",
     avatar: "MI",
     rating: 5,
   },
   {
-    name: "Rahul Menon",
+    name: "Shashank K Athreya",
     role: "IT Manager, Kochi",
     quote:
-      "Booked a demo online and got a same-day visit. The TDS test was thorough and the recommendation was spot on. No upselling.",
+      "Excellent job! I had my water purifier fully serviced; the person was experienced and the service was very thorough. Highly recommended.",
     avatar: "RM",
     rating: 5,
   },
   {
-    name: "Sneha Reddy",
+    name: "Meena",
     role: "Doctor, Hyderabad",
     quote:
-      "Been buying spares from VRS for three years. Genuine parts, delivered on time, and their WhatsApp support is unbelievably quick.",
+      "The service provided by VRS Water Filter is excellent. The technicians are polite, knowledgeable, and arrive on time. Overall, VRS offers reliable and customer-friendly service.",
     avatar: "SR",
     rating: 5,
   },
@@ -95,9 +95,14 @@ export default function Testimonials() {
           <div>
             <span className="eyebrow">Loved by families &amp; businesses</span>
             <h2>
-              The people who drink from<br />
-              <span className="gradient-text">VRS every single day.</span>
+              What Our Customers Say 
+
+              <span className="gradient-text"> About VRS</span>
             </h2>
+
+            <p className={styles.headLede}>
+              From families in <strong>Uttarahalli</strong> to restaurant owners running commercial RO plants, customers trust VRS for clean water, quick support and honest service.
+            </p>
           </div>
           <div className={styles.navGroup}>
             <button
@@ -138,7 +143,7 @@ export default function Testimonials() {
                 <span className={styles.avatar}>{t.avatar}</span>
                 <div>
                   <b>{t.name}</b>
-                  <em>{t.role}</em>
+                  {/* <em>{t.role}</em> */}
                 </div>
               </div>
             </article>

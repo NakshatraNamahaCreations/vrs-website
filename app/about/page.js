@@ -2,9 +2,32 @@ import Link from "next/link";
 import styles from "./about.module.css";
 
 export const metadata = {
-  title: "About VRS Water Purifiers — Pure Water. Better Life.",
+  title: "About VRS | Trusted Water Purifier Dealer in Bangalore",
   description:
-    "For 15+ years, VRS Water Purifiers has been Bangalore's most trusted name for water purification — sales, service, spares and honest advice.",
+    "VRS is a trusted water purifier dealer in Bangalore since 2008. Genuine RO, UV & UF purifiers, expert installation, repair & AMC from Uttarahalli.",
+  keywords: [
+    "trusted water purifier dealer in Bangalore",
+    "RO water purifier service in Uttarahalli",
+    "RO UV UF water purifier",
+    "genuine water purifier spare parts",
+    "water purifier installation",
+    "free TDS test at home",
+    "Aquaguard",
+    "Kent",
+    "AO Smith",
+    "Livpure",
+    "Pureit",
+  ],
+  alternates: {
+    canonical: "https://vrswaterpurifiersalesandservices.com/about/",
+  },
+  openGraph: {
+    title: "About VRS | Trusted Water Purifier Dealer in Bangalore",
+    description:
+      "VRS is a trusted water purifier dealer in Bangalore since 2008. Genuine RO, UV & UF purifiers, expert installation, repair & AMC from Uttarahalli.",
+    url: "https://vrswaterpurifiersalesandservices.com/about/",
+    type: "website",
+  },
 };
 
 const pillars = [
@@ -12,19 +35,19 @@ const pillars = [
     mark: "01",
     title: "Our Mission",
     body:
-      "To provide innovative water purifiers that ensure 100% pure, safe, and great-tasting water for a healthier tomorrow.",
+      "To provide innovative water purifiers that deliver 100% pure, safe and great-tasting water for a healthier tomorrow.",
   },
   {
     mark: "02",
     title: "Our Vision",
     body:
-      "To be Bangalore's most trusted water purification service, setting new standards in quality, transparency and after-sales care.",
+      "To be the most trusted water purifier dealer in Bangalore, setting the standard for quality, transparency and after-sales care.",
   },
   {
     mark: "03",
     title: "Our Values",
     body:
-      "Honesty over upsell. Quality over quick fixes. Long-term relationships over one-time sales. Everything we do is measured against a single yardstick.",
+      "Honesty over upsell. Quality over quick fixes. Long-term relationships over one-time sales.",
   },
 ];
 
@@ -33,28 +56,28 @@ const features = [
     mark: "RO",
     title: "RO Purification",
     body:
-      "0.0001-micron reverse-osmosis membrane removes dissolved solids, heavy metals and microplastics — the heart of every VRS system.",
+      "A 0.0001-micron reverse osmosis membrane removes dissolved solids, heavy metals and microplastics. It is the heart of every system.",
     featured: true,
   },
   {
     mark: "UV",
     title: "UV Protection",
-    body: "High-intensity ultraviolet chamber kills 99.9% of bacteria, viruses and cysts.",
+    body: "A high-intensity ultraviolet chamber kills 99.9% of bacteria, viruses and cysts.",
   },
   {
     mark: "UF",
     title: "UF Filtration",
-    body: "Hollow-fibre ultrafiltration retains essential minerals while polishing the water.",
+    body: "Hollow-fibre ultrafiltration polishes the water while keeping essential minerals.",
   },
   {
     mark: "TDS",
     title: "TDS Control",
-    body: "Fine-tunes taste and mineral balance for water that&apos;s healthy and delicious.",
+    body: "Fine-tunes the taste and mineral balance of your drinking water.",
   },
   {
     mark: "AF",
     title: "Advanced Filters",
-    body: "Sediment, carbon and post-carbon layers work together for complete multi-stage safety.",
+    body: "Sediment, carbon and post-carbon layers work together to remove dirt, odour and bad taste.",
   },
   {
     mark: "SI",
@@ -77,13 +100,12 @@ export default function AboutPage() {
               About Us <em />
             </span>
             <h1 className={styles.heroTitle}>
-              Pure Water.<br />
-              Better Life.
+              About VRS: Trusted Water<br />
+              Purifier Dealer <span className={styles.hilite}>in Bangalore</span>
             </h1>
+            <p className={styles.heroTagline}>Pure Water. Better Life.</p>
             <p className={styles.heroLede}>
-              At VRS, we believe every drop of water should be pure, safe, and
-              good for health. Our mission is to deliver advanced water
-              purification solutions that you can trust every single day.
+              At VRS Water Purifiers, we believe every drop should be pure, safe and healthy. As a trusted water purifier dealer in Bangalore since 2008, our mission is simple: water your family can trust, every single day.
             </p>
           </div>
 
@@ -97,17 +119,15 @@ export default function AboutPage() {
             <span className={styles.eyebrow}>Our Story <em /></span>
             <h2>
               Driven by a Simple<br />
-              Purpose: <span className={styles.hilite}>Your Health.</span>
+              Purpose: <span className={styles.hilite}>Your Family's Health.</span>
             </h2>
             <p>
-              VRS was founded with a simple yet powerful idea — to make pure and
-              healthy drinking water accessible to every home. With expert
-              installation, genuine spares and transparent service, we&apos;ve
-              earned the trust of thousands of families across Bangalore.
+              VRS was founded to make pure, healthy drinking water accessible to every home. Today, VRS is a trusted water purifier dealer in Bangalore and the go-to name for RO water purifier service in Uttarahalli and beyond, relied on by thousands of families across the city.
+
             </p>
             <p>
-              Fifteen years on, that promise still stands: honest water advice,
-              genuine parts, and service that shows up when it says it will.
+             17+ years on, we still keep the same promise: honest advice, genuine spare parts and on-time service. That is why families looking for a trusted water purifier dealer in Bangalore keep coming back to VRS for expert installation, repair and AMC care.
+
             </p>
           </div>
 
@@ -119,7 +139,7 @@ export default function AboutPage() {
               loading="lazy"
             />
             <div className={styles.storyImgBadge}>
-              <b>15+</b>
+              <b>17+</b>
               <span>Years serving Bangalore</span>
             </div>
           </div>
@@ -129,6 +149,12 @@ export default function AboutPage() {
       {/* ============ MISSION / VISION / VALUES ============ */}
       <section className={styles.pillars}>
         <div className="container">
+          <header className={styles.pillarsHead}>
+            <h2>Our Mission, Vision and Values</h2>
+            <p>
+              Three principles guide every purifier we sell and every service visit we make as a <strong>trusted water purifier dealer in Bangalore</strong>.
+            </p>
+          </header>
           <div className={styles.pillarsCard}>
             {pillars.map((p) => (
               <div key={p.title} className={styles.pillar}>
@@ -164,15 +190,13 @@ export default function AboutPage() {
                 Advanced Technology <em />
               </span>
               <h2 className={styles.techHeading}>
-                Purity in <span className={styles.hilite}>Every Drop.</span>
+                Purity in <span className={styles.hilite}>Every Drop:</span> RO, UV and UF Water Purification
+
               </h2>
             </div>
             <div className={styles.techIntro}>
               <p>
-                Every VRS purifier is built around a six-stage engineering stack
-                — from coarse sediment removal down to ionic-level polishing —
-                designed to work in harmony for water you can taste the
-                difference in.
+                Every VRS purifier uses a six-stage RO, UV and UF purification stack, from coarse sediment removal to ionic-level polishing, engineered to work as one system. This technology is why families see VRS as a trusted water purifier dealer in Bangalore.
               </p>
             </div>
           </header>
@@ -221,7 +245,8 @@ export default function AboutPage() {
         <div className={`container ${styles.ctaInner}`}>
           <div className={styles.ctaCopy}>
             <h2>Make the Pure Choice</h2>
-            <p>Choose VRS and give your family the purity they truly deserve.</p>
+            <p>Choose VRS, the trusted water purifier dealer in Bangalore that puts your family's health first, and give your home the purity it deserves.
+</p>
             <Link href="/products" className={styles.ctaBtn}>
               Explore Products
               <span className={`${styles.arrowCircle} ${styles.arrowCircleDark}`}>→</span>

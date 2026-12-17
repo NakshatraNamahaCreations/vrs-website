@@ -13,6 +13,7 @@ import {
   HiOutlineBuildingOffice2,
   HiOutlineClipboardDocumentCheck,
   HiOutlineCheckBadge,
+  HiCheck,
   HiChevronRight,
   HiArrowLeft,
   HiArrowRight,
@@ -23,7 +24,8 @@ import {
   HiOutlinePhone,
 } from "react-icons/hi2";
 import { FaWhatsapp } from "react-icons/fa6";
-import { services, slugifyService } from "../services-data";
+import { services } from "../services-data";
+import Faq from "../../components/Faq";
 import styles from "./service.module.css";
 
 const WHATSAPP_NUMBER = "919008155065";
@@ -69,7 +71,7 @@ export default function ServiceDetail() {
 
   const service = useMemo(() => {
     if (!slug) return null;
-    return services.find((s) => slugifyService(s.title) === String(slug)) || null;
+    return services.find((s) => s.slug === String(slug)) || null;
   }, [slug]);
 
   const others = useMemo(() => {
@@ -92,11 +94,6 @@ export default function ServiceDetail() {
   }
 
   const Icon = ICONS[service.iconKey] || HiOutlineWrenchScrewdriver;
-  const featureHalf = Math.ceil(service.features.length / 2);
-  const featureCols = [
-    service.features.slice(0, featureHalf),
-    service.features.slice(featureHalf),
-  ];
 
   return (
     <>
@@ -136,7 +133,7 @@ export default function ServiceDetail() {
 
               <div className={styles.heroTrust}>
                 <HiOutlineShieldCheck />
-                <span>Backed by a <b>3-month workmanship warranty</b></span>
+                <span><b>3-month workmanship warranty</b> · Certified service</span>
               </div>
             </div>
 
@@ -194,11 +191,15 @@ export default function ServiceDetail() {
             <p>Clear scope, no surprises — here&apos;s exactly what you get.</p>
           </header>
 
-          <div className={styles.featureCols}>
-            {featureCols.map((col, ci) => (
-              <ul key={ci} className={styles.featureList}>
-                {col.map((f, i) => (
-                  <li key={i}>
+          {(() => {
+            const detailItems = service.detailFeatures || service.features;
+            return (
+              <ul
+                className={styles.featureList}
+                data-count={detailItems.length}
+              >
+                {detailItems.map((f, i) => (
+                  <li key={i} style={{ animationDelay: `${i * 60}ms` }}>
                     <span className={styles.featureIcon}>
                       <HiOutlineCheckBadge />
                     </span>
@@ -206,10 +207,50 @@ export default function ServiceDetail() {
                   </li>
                 ))}
               </ul>
-            ))}
-          </div>
+            );
+          })()}
         </div>
       </section>
+
+      {/* ============ AMC PLANS ============ */}
+      {service.amcPlans && service.amcPlans.length > 0 && (
+        <section className={styles.amcSection}>
+          <div className={`container ${styles.amcInner}`}>
+            <header className={styles.amcHead}>
+              <span className={styles.sectionEyebrow}>Plans & pricing</span>
+              <h2>{service.amcHeading || "Choose Your AMC Plan"}</h2>
+              {service.amcIntro && <p>{service.amcIntro}</p>}
+            </header>
+
+            <div className={styles.amcGrid}>
+              {service.amcPlans.map((p) => (
+                <article
+                  key={p.name}
+                  className={`${styles.amcCard} ${p.featured ? styles.amcCardFeatured : ""}`}
+                >
+                  {p.featured && <span className={styles.amcBadge}>Most popular</span>}
+                  <span className={styles.amcName}>{p.name}</span>
+                  <div className={styles.amcPrice}>
+                    <b>{p.price}</b>
+                    <span>{p.period}</span>
+                  </div>
+                  <p className={styles.amcTagline}>{p.tagline}</p>
+                  <ul className={styles.amcPerks}>
+                    {p.perks.map((perk) => (
+                      <li key={perk}>
+                        <span className={styles.amcPerkTick}>
+                          <HiCheck />
+                        </span>
+                        <span>{perk}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ============ PROCESS ============ */}
       {service.process && service.process.length > 0 && (
@@ -218,7 +259,7 @@ export default function ServiceDetail() {
             <header className={styles.sectionHead}>
               <span className={styles.sectionEyebrow}>How it works</span>
               <h2>Three simple steps to done</h2>
-              <p>Straightforward, transparent, and delivered on schedule.</p>
+              <p>Every VRS service is straightforward, transparent and on schedule — no surprises from booking to sign-off.</p>
             </header>
 
             <ol className={styles.processGrid}>
@@ -241,11 +282,12 @@ export default function ServiceDetail() {
         <div className={`container ${styles.whyInner}`}>
           <header className={styles.sectionHead}>
             <span className={styles.sectionEyebrow}>Why VRS</span>
-            <h2>Service you can actually trust</h2>
+            <h2>{service.whyHeading || "Service you can actually trust"}</h2>
+            {service.whyIntro && <p>{service.whyIntro}</p>}
           </header>
 
           <div className={styles.whyGrid}>
-            {TRUST.map((t, i) => (
+            {(service.whyItems || TRUST).map((t, i) => (
               <div key={i} className={styles.whyCard}>
                 <span className={styles.whyIcon}>
                   <HiOutlineCheckBadge />
@@ -272,8 +314,8 @@ export default function ServiceDetail() {
                 const OtherIcon = ICONS[s.iconKey] || HiOutlineWrenchScrewdriver;
                 return (
                   <Link
-                    key={s.title}
-                    href={`/services/${slugifyService(s.title)}`}
+                    key={s.slug}
+                    href={`/services/${s.slug}`}
                     className={styles.otherCard}
                   >
                     <div
@@ -303,8 +345,7 @@ export default function ServiceDetail() {
             <span className={styles.ctaEyebrow}>Ready when you are</span>
             <h2>Book your {service.title.toLowerCase()} today.</h2>
             <p>
-              Talk to a VRS specialist — no obligation, no upsell. Free advice
-              on whether this service is the right fit for your setup.
+             Have a no-obligation chat with our specialist and get free advice on the right fit for your kitchen. We offer RO installation in Uttarahalli and across Bangalore, with same-day or next-day slots.
             </p>
           </div>
           <div className={styles.ctaActions}>
@@ -321,6 +362,21 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
+
+      {/* ============ FAQ ============ */}
+      {service.faqs && service.faqs.length > 0 && (
+        <Faq
+          items={service.faqs}
+          lede={
+            service.faqLedeKeyword ? (
+              <>
+                Quick answers on <strong>{service.faqLedeKeyword}</strong>{" "}
+                {service.faqLedeRest}
+              </>
+            ) : undefined
+          }
+        />
+      )}
     </>
   );
 }

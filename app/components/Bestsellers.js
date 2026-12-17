@@ -150,8 +150,11 @@ export default function Bestsellers() {
           <div>
             <span className="eyebrow">Our Products</span>
             <h2>
-              Our <span className="gradient-text">Best Sellers</span> Products
+              Best-Selling  <span className="gradient-text">RO Water Purifiers</span> <br/>in Bangalore
             </h2>
+            <p className={styles.headLede}>
+              Pick from RO, alkaline, copper and commercial purifiers chosen for your home&apos;s water. As a trusted <strong>water purifier dealer in Bangalore</strong>, every unit comes with free installation and the full backing of our <strong>water purifier sales and service in Bangalore</strong>.
+            </p>
           </div>
           <Link href="/products" className={`btn btn-primary ${styles.viewAllTop}`}>
             View All Products

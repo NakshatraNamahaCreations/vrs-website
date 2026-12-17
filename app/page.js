@@ -11,7 +11,35 @@ import styles from "./page.module.css";
 import Bestsellers from "./components/Bestsellers";
 import Testimonials from "./components/Testimonials";
 import ShopByCategory from "./components/ShopByCategory";
-import { services as siteServices, slugifyService } from "./services/services-data";
+import Faq from "./components/Faq";
+import { services as siteServices } from "./services/services-data";
+
+export const metadata = {
+  title: "Water Purifier Sales & Service in Bangalore | VRS",
+  description:
+    "Water purifier sales and service in Bangalore. Free installation, same-day RO repair & AMC for Aquaguard, Kent, AO Smith. Free TDS test. Call 9008155065.",
+  keywords: [
+    "water purifier sales and service in Bangalore",
+    "RO water purifier service in Uttarahalli",
+    "RO service in Bangalore",
+    "water purifier repair in Bangalore",
+    "water purifier installation in Bangalore",
+    "RO AMC in Bangalore",
+    "water purifier dealer in Bangalore",
+    "RO service near me",
+    "free TDS water test",
+  ],
+  alternates: {
+    canonical: "https://vrswaterpurifiersalesandservices.com/",
+  },
+  openGraph: {
+    title: "Water Purifier Sales & Service in Bangalore | VRS",
+    description:
+      "Water purifier sales and service in Bangalore. Free installation, same-day RO repair & AMC for Aquaguard, Kent, AO Smith. Free TDS test. Call 9008155065.",
+    url: "https://vrswaterpurifiersalesandservices.com/",
+    type: "website",
+  },
+};
 
 const SERVICE_ICONS = {
   wrench: HiOutlineWrenchScrewdriver,
@@ -23,19 +51,19 @@ const SERVICE_ICONS = {
 const usps = [
   {
     title: "12-Stage Purification",
-    text: "RO + UV + UF + Alkaline + Copper — the most complete purification stack for Indian water quality.",
+    text: "RO, UV, UF, alkaline and copper stages work together to remove dissolved salts, germs and impurities.",
   },
   {
     title: "WHO-Grade Water",
-    text: "Every drop meets WHO drinking water standards for TDS, hardness, and microbial contamination.",
+    text: "Water treated to WHO-grade standards for TDS, hardness and microbial contamination.",
   },
   {
     title: "Zero-Waste Technology",
-    text: "Water recovery up to 70% — recycles reject water so nothing goes down the drain.",
+    text: "Advanced RO systems recover up to 70% of the water, so less goes down the drain.",
   },
   {
     title: "Smart Alerts",
-    text: "In-app filter-change reminders, TDS reads and one-tap service booking for total peace of mind.",
+    text: "App reminders for filter changes, live TDS readings and one-tap service booking.",
   },
 ];
 
@@ -64,16 +92,14 @@ export default function Home() {
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroCopy}>
             <span className={styles.badge}>
-              <span /> Trusted by 45,000+ Indian households
+              <span /> Trusted by 45,000+ households
             </span>
             <h1>
-              Welcome to <br />
-              <span className="gradient-text">VRS Water Purifiers</span>
+              Water Purifier Sales<br /> and Service 
+              <span className="gradient-text"> in Bangalore</span>
             </h1>
             <p className={styles.lede}>
-              VRS Water Purifiers crafts premium RO, alkaline and copper purification
-              systems engineered andr the Indian home. Great tasting, mineral-rich
-              water — straight from your tap.
+              VRS Water Purifiers has delivered water purifier sales and service in Bangalore since 2008. We supply RO, UV, alkaline and copper purifiers from leading brands, install them free, and keep them running with same-day repairs and AMC plans from our Uttarahalli workshop.
             </p>
             <div className={styles.heroCtas}>
               <Link href="/products" className="btn btn-primary">
@@ -114,11 +140,10 @@ export default function Home() {
             <div className={styles.servicesLead}>
               <span className="eyebrow">Our Services</span>
               <h2>
-                Beyond the sale — <span className="gradient-text">we take care of it.</span>
+                Beyond the sale — <span className="gradient-text">Complete RO Service in Bangalore</span>
               </h2>
               <p>
-                From day-one installation to ongoing maintenance, our certified
-                technicians keep every drop of your water clean, safe and sweet.
+                Buying a purifier is only the start. Our water purifier sales and service in Bangalore covers installation, repair, AMC and free water testing for every leading brand. Need RO water purifier service in Uttarahalli or nearby? Our technicians reach your door the same day within city limits.
               </p>
             </div>
             <Link href="/services" className={`btn btn-primary ${styles.servicesCta}`}>
@@ -131,8 +156,8 @@ export default function Home() {
               const Icon = SERVICE_ICONS[s.iconKey] || HiOutlineWrenchScrewdriver;
               return (
                 <Link
-                  key={s.title}
-                  href={`/services/${slugifyService(s.title)}`}
+                  key={s.slug}
+                  href={`/services/${s.slug}`}
                   className={styles.serviceCard}
                   style={{ animationDelay: `${i * 90}ms` }}
                 >
@@ -192,11 +217,9 @@ export default function Home() {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Why VRS</span>
-            <h2>Engineered for water<br />that finally tastes right.</h2>
+            <h2>Why Bangalore Families<br/> Choose VRS Water Purifiers</h2>
             <p>
-              Every purifier we build is tested for Indian water conditions —
-              hard, brackish, and high TDS — so what reaches your glass is
-              healthier and unmistakably better.
+              For over 17 years, our water purifier sales and service in Bangalore have focused on one thing: safe water that tastes right. Here is what sets our purifiers and our service apart.
             </p>
           </div>
           <div className={`grid-4 ${styles.uspGrid}`}>
@@ -225,9 +248,7 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              Genuine products, expert installation and authorised service for
-              India&apos;s most trusted water purifier brands — all sourced,
-              delivered and supported by VRS.
+              We sell and service Aquaguard, Kent, AO Smith, Livpure and Pureit. You get genuine products sourced direct from the brands, and one team for water purifier sales and service in Bangalore, whatever brand you own.
             </p>
           </div>
 
@@ -251,8 +272,7 @@ export default function Home() {
             <span className="eyebrow" style={{ color: "#6cc7ec" }}>Get started</span>
             <h2 style={{ color: "#fff" }}>Ready to upgrade your<br />home&apos;s water?</h2>
             <p style={{ color: "rgba(255,255,255,0.7)", marginTop: 12 }}>
-              Free on-site TDS test and honest advice on the best purifier
-              for your water — no obligation.
+              Searching for RO service near me in Uttarahalli or anywhere in Bangalore? Book a free on-site TDS water test and get honest advice from VRS, your local experts in water purifier sales and service in Bangalore.
             </p>
           </div>
           <div className={styles.ctaBtns}>
@@ -268,6 +288,9 @@ export default function Home() {
 
          {/* TESTIMONIALS */}
       <Testimonials />
+
+      {/* FAQ */}
+      <Faq />
     </>
   );
 }
