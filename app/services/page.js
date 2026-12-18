@@ -32,13 +32,13 @@ export const metadata = {
     "RO service near me",
   ],
   alternates: {
-    canonical: "https://vrswaterpurifiersalesandservices.com/services/",
+    canonical: "https://www.vrswaterpurifiersalesandservices.com/services/",
   },
   openGraph: {
     title: "Water Purifier Service in Bangalore | RO Repair & AMC",
     description:
       "Water purifier service in Bangalore: installation, same-day RO repair, AMC from ₹1,499, genuine filters, tank cleaning and free TDS test. All brands.",
-    url: "https://vrswaterpurifiersalesandservices.com/services/",
+    url: "https://www.vrswaterpurifiersalesandservices.com/services/",
     type: "website",
   },
 };

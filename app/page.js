@@ -30,13 +30,13 @@ export const metadata = {
     "free TDS water test",
   ],
   alternates: {
-    canonical: "https://vrswaterpurifiersalesandservices.com/",
+    canonical: "https://www.vrswaterpurifiersalesandservices.com/",
   },
   openGraph: {
     title: "Water Purifier Sales & Service in Bangalore | VRS",
     description:
       "Water purifier sales and service in Bangalore. Free installation, same-day RO repair & AMC for Aquaguard, Kent, AO Smith. Free TDS test. Call 9008155065.",
-    url: "https://vrswaterpurifiersalesandservices.com/",
+    url: "https://www.vrswaterpurifiersalesandservices.com/",
     type: "website",
   },
 };

@@ -1,7 +1,7 @@
 import { services } from "../services-data";
 import ServiceDetail from "./ServiceDetail";
 
-const SITE_ORIGIN = "https://vrswaterpurifiersalesandservices.com";
+const SITE_ORIGIN = "https://www.vrswaterpurifiersalesandservices.com";
 
 /**
  * With `output: "export"` we need every service slug pre-declared so Next

@@ -19,13 +19,13 @@ export const metadata = {
     "Pureit",
   ],
   alternates: {
-    canonical: "https://vrswaterpurifiersalesandservices.com/about/",
+    canonical: "https://www.vrswaterpurifiersalesandservices.com/about/",
   },
   openGraph: {
     title: "About VRS | Trusted Water Purifier Dealer in Bangalore",
     description:
       "VRS is a trusted water purifier dealer in Bangalore since 2008. Genuine RO, UV & UF purifiers, expert installation, repair & AMC from Uttarahalli.",
-    url: "https://vrswaterpurifiersalesandservices.com/about/",
+    url: "https://www.vrswaterpurifiersalesandservices.com/about/",
     type: "website",
   },
 };

@@ -18,13 +18,13 @@ export const metadata = {
     "Pureit",
   ],
   alternates: {
-    canonical: "https://vrswaterpurifiersalesandservices.com/products/",
+    canonical: "https://www.vrswaterpurifiersalesandservices.com/products/",
   },
   openGraph: {
     title: "RO Water Purifier in Bangalore | Shop All Brands | VRS",
     description:
       "Buy an RO water purifier in Bangalore from Aquaguard, Kent, AO Smith & more. Alkaline, copper & commercial RO, free installation and free TDS test.",
-    url: "https://vrswaterpurifiersalesandservices.com/products/",
+    url: "https://www.vrswaterpurifiersalesandservices.com/products/",
     type: "website",
   },
 };
